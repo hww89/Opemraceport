@@ -1,0 +1,20 @@
+name: Join IPA
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ipa/**', '.github/workflows/join-ipa.yml']
+permissions:
+  contents: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat ipa/OpenRacer-part?.bin > OpenRacer.ipa
+          echo "00e6b9ebf1ba7826394cb86a7eb32aff9961306026b9f6ad54dd8406d7a4a5d5  OpenRacer.ipa" | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenRacer-ipa
+          path: OpenRacer.ipa
+          compression-level: 0
