@@ -9,7 +9,7 @@ env:
   GV: "4.5.1"
 jobs:
   ipa:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +24,7 @@ jobs:
           trap 'tail -25 $RUNNER_TEMP/log | while IFS= read -r l; do echo "::error::$l"; done' ERR
           cd src
           O="-DCMAKE_BUILD_TYPE=Release -DSB_BUILD_GDEXTENSION=ON -DSB_BUILD_TESTS=OFF -DSB_BUILD_APPS=OFF"
-          cmake -S . -B b-mac $O -DGODOTCPP_TARGET=template_debug -DCMAKE_OSX_ARCHITECTURES=arm64 2>&1 | tee $RUNNER_TEMP/log
+          cmake -S . -B b-mac $O -DGODOTCPP_TARGET=template_debug -DCMAKE_OSX_ARCHITECTURES=x86_64 2>&1 | tee $RUNNER_TEMP/log
           cmake --build b-mac -j4 --target softbodydriver_gd 2>&1 | tee $RUNNER_TEMP/log
           for f in game/bin/*.dylib; do mv "$f" game/bin/libsoftbodydriver.macos.template_debug.universal.dylib; done
           cmake -S . -B b-ios $O -DGODOTCPP_TARGET=template_release -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 2>&1 | tee $RUNNER_TEMP/log
