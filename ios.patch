@@ -1,0 +1,463 @@
+diff --git a/game/export_presets.cfg b/game/export_presets.cfg
+index 2788224..04db1f3 100644
+--- a/game/export_presets.cfg
++++ b/game/export_presets.cfg
+@@ -133,3 +133,36 @@ texture_format/s3tc_bptc=true
+ texture_format/etc2_astc=false
+ binary_format/architecture="x86_64"
+ ssh_remote_deploy/enabled=false
++
++[preset.3]
++
++name="iOS"
++platform="iOS"
++runnable=true
++advanced_options=false
++dedicated_server=false
++custom_features=""
++export_filter="all_resources"
++include_filter="cars/*.json,ASSET_CREDITS.md"
++exclude_filter="tests/*"
++export_path="export/ios/SoftBodyDriver.ipa"
++patches=PackedStringArray()
++encryption_include_filters=""
++encryption_exclude_filters=""
++seed=0
++encrypt_pck=false
++encrypt_directory=false
++script_export_mode=2
++
++[preset.3.options]
++
++custom_template/debug=""
++custom_template/release=""
++architectures/arm64=true
++application/app_store_team_id="ABCDE12345"
++application/export_project_only=true
++application/bundle_identifier="com.softbodydriver.iosport"
++application/short_version="0.4.0"
++application/version="1"
++application/min_ios_version="15.0"
++application/targeted_device_family=2
+diff --git a/game/icon.png b/game/icon.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1436cdb2c576442802f0eeb7b71c3870db09718
+GIT binary patch
+literal 13415
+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
+HmplIfOD*IJ
+
+literal 0
+HcmV?d00001
+
+diff --git a/game/project.godot b/game/project.godot
+index 6e4b2a4..e163215 100644
+--- a/game/project.godot
++++ b/game/project.godot
+@@ -8,6 +8,7 @@ config_version=5
+ config/project_settings_override="user://renderer.cfg"
+ 
+ config/name="SoftBodyDriver"
++config/icon="res://icon.png"
+ config/description="Soft-body vehicle simulator: node-beam physics at 2000 Hz, real deformation, cooling and engine damage."
+ config/version="0.4.0"
+ run/main_scene="res://scenes/main_menu.tscn"
+@@ -17,6 +18,7 @@ boot_splash/bg_color=Color(0.06, 0.07, 0.08, 1)
+ [autoload]
+ 
+ Game="*res://scripts/game_state.gd"
++TouchControls="*res://scripts/touch_controls.gd"
+ 
+ [display]
+ 
+@@ -25,6 +27,7 @@ window/size/viewport_height=900
+ window/stretch/mode="canvas_items"
+ window/stretch/aspect="expand"
+ window/vsync/vsync_mode=1
++window/handheld/orientation=4
+ 
+ [editor_plugins]
+ 
+@@ -45,6 +48,7 @@ lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+ environment/defaults/default_clear_color=Color(0.45, 0.6, 0.8, 1)
+ textures/canvas_textures/default_texture_filter=1
+ textures/vram_compression/import_etc2_astc=true
++renderer/rendering_method.mobile="mobile"
+ 
+ [shader_globals]
+ 
+diff --git a/game/scripts/game_state.gd b/game/scripts/game_state.gd
+index 0eb680c..e009bee 100644
+--- a/game/scripts/game_state.gd
++++ b/game/scripts/game_state.gd
+@@ -119,6 +119,10 @@ func _ready() -> void:
+ 
+ 
+ func load_settings() -> void:
++	if OS.has_feature("mobile"):
++		# phones start on "Niedrig"; a saved choice below still wins
++		_graphics_preset = 1
++		graphics = GRAPHICS_PRESETS[1]["values"].duplicate()
+ 	var config := ConfigFile.new()
+ 	if config.load(settings_config_path) == OK:
+ 		var saved: Variant = config.get_value("graphics", "preset", _graphics_preset)
+diff --git a/game/scripts/hud.gd b/game/scripts/hud.gd
+index aacd48e..ad4cfc3 100644
+--- a/game/scripts/hud.gd
++++ b/game/scripts/hud.gd
+@@ -184,8 +184,9 @@ func _draw() -> void:
+ 		draw_style_box(_chip_style, Rect2(cpos, Vector2(cw, 26)))
+ 		_centered(Vector2(cpos.x + cw * 0.5, cpos.y + 18), cruise, 13, ACCENT)
+ 	if not cockpit or not in_dash_instruments:
+-		_gauge(Vector2(canvas.x - 152, canvas.y - 146))
+-	_damage_app(Vector2(16, canvas.y - 276))
++		# with touch controls the bottom corners belong to the thumbs
++		_gauge(Vector2(canvas.x * 0.5 if TouchControls.enabled else canvas.x - 152, canvas.y - 146))
++	_damage_app(Vector2(16, canvas.y - (540 if TouchControls.enabled else 276)))
+ 	_context_prompt(canvas)
+ 	if show_diagnostics:
+ 		_diagnostics(canvas)
+diff --git a/game/scripts/touch_controls.gd b/game/scripts/touch_controls.gd
+new file mode 100644
+index 0000000..4a9c886
+--- /dev/null
++++ b/game/scripts/touch_controls.gd
+@@ -0,0 +1,142 @@
++extends CanvasLayer
++## On-screen multitouch controls for phones. Feeds the game's own input actions.
++## Active on mobile only (or with the "--touch" user argument for testing).
++
++# action, label, corner (0 bottom left, 1 bottom right, 2 top middle), offset from that corner, size
++const BUTTONS := [
++	["steer_left", "<", 0, Vector2(40, 250), Vector2(190, 210)],
++	["steer_right", ">", 0, Vector2(250, 250), Vector2(190, 210)],
++	["throttle", "GAS", 1, Vector2(220, 340), Vector2(180, 300)],
++	["brake", "BRAKE", 1, Vector2(430, 260), Vector2(190, 220)],
++	["handbrake", "HAND\nBRAKE", 1, Vector2(590, 170), Vector2(140, 130)],
++	["shift_up", "GEAR +", 1, Vector2(590, 470), Vector2(140, 100)],
++	["shift_down", "GEAR -", 1, Vector2(590, 355), Vector2(140, 100)],
++	["menu", "MENU", 2, Vector2(-290, 16), Vector2(136, 80)],
++	["camera_next", "CAM", 2, Vector2(-142, 16), Vector2(136, 80)],
++	["reset_vehicle", "RESET", 2, Vector2(6, 16), Vector2(136, 80)],
++	["repair_vehicle", "REPAIR", 2, Vector2(154, 16), Vector2(136, 80)],
++]
++
++var enabled := false
++var _pad: Control
++var _fingers := {} # touch index -> button index
++
++
++func _ready() -> void:
++	layer = 50
++	process_mode = Node.PROCESS_MODE_ALWAYS
++	enabled = OS.has_feature("mobile") or "--touch" in OS.get_cmdline_user_args()
++	_pad = Control.new()
++	_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	_pad.draw.connect(_draw_pad)
++	add_child(_pad)
++	_pad.visible = false
++
++
++func _driving() -> bool:
++	var scene := get_tree().current_scene
++	if scene == null or scene.scene_file_path != "res://scenes/game.tscn":
++		return false
++	var menu: Variant = scene.get("pause_menu")
++	return menu is Control and not menu.visible
++
++
++func _process(_delta: float) -> void:
++	var show_pad := enabled and _driving()
++	if _pad.visible and not show_pad:
++		release_all()
++	_pad.visible = show_pad
++	if show_pad:
++		_pad.queue_redraw()
++
++
++func rect_of(i: int) -> Rect2:
++	var view := get_viewport().get_visible_rect().size
++	var safe_x := 0.0
++	var window := Vector2(DisplayServer.window_get_size())
++	if OS.has_feature("mobile") and window.x > 0:
++		var safe := DisplayServer.get_display_safe_area()
++		safe_x = maxf(safe.position.x, window.x - safe.end.x) * view.x / window.x
++	var b: Array = BUTTONS[i]
++	var off: Vector2 = b[3]
++	var size: Vector2 = b[4]
++	match int(b[2]):
++		0: return Rect2(Vector2(safe_x + off.x, view.y - off.y), size)
++		1: return Rect2(Vector2(view.x - safe_x - off.x, view.y - off.y), size)
++		_: return Rect2(Vector2(view.x * 0.5 + off.x, off.y), size)
++
++
++func _button_at(pos: Vector2) -> int:
++	for i in BUTTONS.size():
++		if rect_of(i).has_point(pos):
++			return i
++	return -1
++
++
++func _send(i: int, pressed: bool) -> void:
++	var ev := InputEventAction.new()
++	ev.action = BUTTONS[i][0]
++	ev.pressed = pressed
++	ev.strength = 1.0 if pressed else 0.0
++	Input.parse_input_event(ev)
++
++
++func _set_finger(finger: int, button: int) -> void:
++	var old: int = _fingers.get(finger, -1)
++	if old == button:
++		return
++	_fingers.erase(finger)
++	if old >= 0 and not old in _fingers.values():
++		_send(old, false)
++	if button >= 0:
++		var already := button in _fingers.values()
++		_fingers[finger] = button
++		if not already:
++			_send(button, true)
++
++
++func release_all() -> void:
++	for finger in _fingers.keys():
++		_set_finger(finger, -1)
++
++
++func _input(event: InputEvent) -> void:
++	if not _pad.visible:
++		return
++	if event is InputEventScreenTouch:
++		if event.pressed:
++			var i := _button_at(event.position)
++			if i >= 0:
++				_set_finger(event.index, i)
++				get_viewport().set_input_as_handled()
++		elif _fingers.has(event.index):
++			_set_finger(event.index, -1)
++			get_viewport().set_input_as_handled()
++	elif event is InputEventScreenDrag and _fingers.has(event.index):
++		# sliding from one button to the next, e.g. brake to gas
++		var i := _button_at(event.position)
++		if i >= 0:
++			_set_finger(event.index, i)
++		get_viewport().set_input_as_handled()
++	elif event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
++		# the mouse events Godot makes from touches must not turn the camera
++		if _button_at(event.position) >= 0:
++			get_viewport().set_input_as_handled()
++
++
++func _notification(what: int) -> void:
++	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
++		release_all()
++
++
++func _draw_pad() -> void:
++	var font := ThemeDB.fallback_font
++	for i in BUTTONS.size():
++		var r := rect_of(i)
++		var down := i in _fingers.values()
++		_pad.draw_rect(r, Color(1.0, 0.45, 0.1, 0.65) if down else Color(0, 0, 0, 0.38))
++		_pad.draw_rect(r, Color(1, 1, 1, 0.45), false, 2.0)
++		var text: String = BUTTONS[i][1]
++		var lines := text.split("\n").size()
++		_pad.draw_multiline_string(font, Vector2(r.position.x, r.get_center().y + 10 - (lines - 1) * 15), text,
++			HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 28)
+diff --git a/game/softbodydriver.gdextension b/game/softbodydriver.gdextension
+index 13b6e0e..4bc79e0 100644
+--- a/game/softbodydriver.gdextension
++++ b/game/softbodydriver.gdextension
+@@ -12,3 +12,5 @@ macos.debug = "res://bin/libsoftbodydriver.macos.template_debug.universal.dylib"
+ macos.release = "res://bin/libsoftbodydriver.macos.template_release.universal.dylib"
+ linux.debug.x86_64 = "res://bin/libsoftbodydriver.linux.template_debug.x86_64.so"
+ linux.release.x86_64 = "res://bin/libsoftbodydriver.linux.template_release.x86_64.so"
++ios.debug.arm64 = "res://bin/libsoftbodydriver.ios.template_debug.arm64.dylib"
++ios.release.arm64 = "res://bin/libsoftbodydriver.ios.template_release.arm64.dylib"

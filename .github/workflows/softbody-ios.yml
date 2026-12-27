@@ -1,0 +1,71 @@
+name: SoftBodyDriver iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [softbodydriver]
+permissions:
+  contents: read
+env:
+  GV: "4.5.1"
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: port }
+      - uses: actions/checkout@v4
+        with: { repository: dibs999/softbodydriver, ref: d441999ab3655e4d63b27c2910a66dad34e3cf72, path: src }
+      - name: Patch
+        run: cd src && git apply ../port/ios.patch
+      - name: Build physics for Mac (editor) and iPhone
+        run: |
+          set -o pipefail
+          trap 'tail -25 $RUNNER_TEMP/log | while IFS= read -r l; do echo "::error::$l"; done' ERR
+          cd src
+          O="-DCMAKE_BUILD_TYPE=Release -DSB_BUILD_GDEXTENSION=ON -DSB_BUILD_TESTS=OFF -DSB_BUILD_APPS=OFF"
+          cmake -S . -B b-mac $O -DGODOTCPP_TARGET=template_debug -DCMAKE_OSX_ARCHITECTURES=arm64 2>&1 | tee $RUNNER_TEMP/log
+          cmake --build b-mac -j4 --target softbodydriver_gd 2>&1 | tee $RUNNER_TEMP/log
+          for f in game/bin/*.dylib; do mv "$f" game/bin/libsoftbodydriver.macos.template_debug.universal.dylib; done
+          cmake -S . -B b-ios $O -DGODOTCPP_TARGET=template_release -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 2>&1 | tee $RUNNER_TEMP/log
+          cmake --build b-ios -j4 --target softbodydriver_gd 2>&1 | tee $RUNNER_TEMP/log
+          ls -l game/bin
+          f=$(ls game/bin/*.dylib | grep -v macos)
+          mv "$f" game/bin/libsoftbodydriver.ios.template_release.arm64.dylib
+      - name: Godot export
+        run: |
+          set -o pipefail
+          trap 'tail -25 $RUNNER_TEMP/log | while IFS= read -r l; do echo "::error::$l"; done' ERR
+          base=https://github.com/godotengine/godot/releases/download/$GV-stable
+          curl -fsSLO $base/Godot_v$GV-stable_macos.universal.zip
+          curl -fsSLO $base/Godot_v$GV-stable_export_templates.tpz
+          unzip -q Godot_v$GV-stable_macos.universal.zip
+          T="$HOME/Library/Application Support/Godot/export_templates/$GV.stable"
+          mkdir -p "$T"
+          unzip -qj Godot_v$GV-stable_export_templates.tpz templates/ios.zip templates/version.txt -d "$T"
+          G="$PWD/Godot.app/Contents/MacOS/Godot"
+          cd src/game
+          "$G" --headless --import 2>&1 | tee $RUNNER_TEMP/log
+          "$G" --headless -s res://tests/smoke_test.gd 2>&1 | tee $RUNNER_TEMP/log
+          mkdir -p export/ios
+          "$G" --headless --export-release iOS export/ios/SoftBodyDriver.ipa 2>&1 | tee $RUNNER_TEMP/log
+          test -d export/ios/SoftBodyDriver.xcodeproj
+      - name: Xcode build
+        run: |
+          set -o pipefail
+          trap 'grep -E "error|Undefined" $RUNNER_TEMP/log | head -25 | while IFS= read -r l; do echo "::error::$l"; done' ERR
+          cd src/game/export/ios
+          xcodebuild -project SoftBodyDriver.xcodeproj -scheme SoftBodyDriver -sdk iphoneos -configuration Release \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee $RUNNER_TEMP/log
+          APP=$(ls -d dd/Build/Products/Release-iphoneos/*.app)
+          mkdir Payload && cp -R "$APP" Payload/
+          zip -qry $GITHUB_WORKSPACE/SoftBodyDriver.ipa Payload
+          # report what is inside, readable without the log
+          B=Payload/*.app
+          echo "::notice::size $(du -h $GITHUB_WORKSPACE/SoftBodyDriver.ipa | cut -f1); files $(ls $B | tr '\n' ' '); frameworks $(ls $B/Frameworks | tr '\n' ' ')"
+          for x in $B/Frameworks/*.framework; do n=$(basename $x .framework); echo "::notice::$n id $(otool -D $x/$n | tail -1)"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SoftBodyDriver-ipa
+          path: SoftBodyDriver.ipa
+          compression-level: 0
